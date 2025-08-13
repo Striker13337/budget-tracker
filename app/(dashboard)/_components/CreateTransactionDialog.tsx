@@ -3,13 +3,14 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { TransactionType } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { CreateTransactionSchema, CreateTransactionSchemaType } from "@/schema/transaction";
+import { CreateTransactionSchema } from "@/schema/transaction";
 import { ReactNode } from "react";
 import React from 'react'
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { z } from "zod";
 
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
 }
 
 function CreateTransactionDialog({ trigger, type }: Props) {
-  const form = useForm<CreateTransactionSchemaType>({
+  const form = useForm<z.input<typeof CreateTransactionSchema>, unknown, z.output<typeof CreateTransactionSchema>>({
     resolver: zodResolver(CreateTransactionSchema),
     defaultValues: {
       type,
