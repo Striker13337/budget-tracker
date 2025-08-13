@@ -1,7 +1,6 @@
 "use client"
 import React from 'react'
 import Logo, { LogoMobile } from './Logo'
-import { Nav } from 'react-day-picker'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -74,7 +73,7 @@ function DesktopNavbar() {
                                 key={item.label}
                                 link={item.link}
                                 label={item.label}
-                                
+
                             />))}
                     </div>
                 </div>
@@ -87,7 +86,7 @@ function DesktopNavbar() {
     )
 }
 
-function NavbarItem({ link, label,  clickCallback }: {
+function NavbarItem({ link, label, clickCallback }: {
     link: string;
     label: string;
     clickCallback?: () => void;
@@ -102,7 +101,7 @@ function NavbarItem({ link, label,  clickCallback }: {
                 "w-full justify.start text-lg text-muted-foreground hover:text-foreground",
                 isActive && "text-foreground"
             )}
-            onClick={()=>{ if(clickCallback) clickCallback()}}
+            onClick={() => { if (clickCallback) clickCallback() }}
         >
             {label}
         </Link>

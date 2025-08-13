@@ -1,9 +1,17 @@
 // lib/prisma.ts
 import { PrismaClient } from "@prisma/client";
 
-const globalForPrisma = global as unknown as { prisma: PrismaClient };
+// Ensure TypeScript knows about our global variable
+declare global {
+  var prisma: PrismaClient | undefined;
+}
 
+// Use existing client if available (for hot reload), otherwise create new
 export const prisma =
-    globalForPrisma.prisma || new PrismaClient();
+  global.prisma ||
+  new PrismaClient({
+    log: ["query"], // optional: helpful for debugging
+  });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+// Assign to global only in dev to prevent multiple instances
+if (process.env.NODE_ENV !== "production") global.prisma = prisma;
