@@ -1,24 +1,34 @@
 "use client"
 
-import React from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { TransactionType } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
 import { Category } from "@prisma/client";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { Command, CommandInput } from "@/components/ui/command";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
 import CreateCategoryDialog from "./CreateCategoryDialog";
+import { CommandList } from "cmdk";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface Props {
   type: TransactionType;
+  onChange: (vale: string) => void;
 }
 // type Props = {
 //   type: TransactionType,
 // }
 
-function CategoryPicker({ type }: Props) {
+function CategoryPicker({ type, onChange }: Props) {
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("");
+
+  useEffect(() => {
+    if (!value) return;
+    onChange(value);// when the value changes, call onChange callback
+  }, [onChange, value])
+
 
   const categoriesQuery = useQuery({
     queryKey: ["categories", type],
@@ -28,19 +38,43 @@ function CategoryPicker({ type }: Props) {
 
   const selectedCategory = categoriesQuery.data?.find((category: Category) => category.name === value)
 
+  const successCallback = useCallback((category: Category) => {
+    setValue(category.name);
+    setOpen((prev) => !prev);
+  }, [setValue, setOpen])
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant={"outline"} role="combobox" aria-expanded={open} className="w-[200px] justify-between" >
           {selectedCategory ? (<CartegoryRow category={selectedCategory} />) : ("select category")}
+          <ChevronsUpDown className="ml-4 h-4 w-4 shrink-0 opacity-50">
+
+          </ChevronsUpDown>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command onSubmit={e => [e.preventDefault]}>
           <CommandInput placeholder="Search category ..." />
-          <CreateCategoryDialog type={type}>
+          <CreateCategoryDialog type={type} successCallback={successCallback} />
+          <CommandEmpty>
+            <p>Category not found</p>
+            <p className="text-muted-foreground">Tip: Create a new category</p>
 
-          </CreateCategoryDialog>
+          </CommandEmpty>
+          <CommandGroup>
+            <CommandList>
+              {categoriesQuery.data && categoriesQuery.data.map((category: Category) => (
+                <CommandItem key={category.name} onSelect={(currentValue) => {
+                  setValue(category.name);
+                  setOpen((prev) => !prev);
+
+                }} >
+                  <CartegoryRow category={category}></CartegoryRow>
+                  <Check className={cn("mr-2 w-4 h4 opacity-0 ", value === category.name && "opacity-100")} />
+                </CommandItem>
+              ))}
+            </CommandList>
+          </CommandGroup>
         </Command>
       </PopoverContent>
     </Popover>

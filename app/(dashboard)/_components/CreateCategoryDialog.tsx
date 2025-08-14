@@ -2,30 +2,34 @@
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { FormControl, FormDescription, FormField, FormItem, FormLabel } from "@/components/ui/form";
+import { FormControl, FormDescription, FormField, FormItem, FormLabel, Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Popover, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { TransactionType } from "@/lib/types"
 import { cn } from "@/lib/utils";
 import { CreateCategorySchema, CreateCategorySchemaType } from "@/schema/categories";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PopoverContent } from "@radix-ui/react-popover";
+//import { PopoverContent } from "@radix-ui/react-popover";
 import { CircleOff, Loader2, PlusSquare } from "lucide-react";
 import React, { useCallback, useState } from 'react'
-import { Form, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import Picker from "@emoji-mart/react"
 import data from "@emoji-mart/data"
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CreateCategory } from "../_actions/categories";
 import { Category } from "@prisma/client";
 import { toast } from "sonner";
+import { useTheme } from "next-themes";
 
 
 interface Props {
   type: TransactionType
+  successCallback: (category: Category) => void;
 }
-function CreateCategoryDialog({ type }: Props) {
+
+function CreateCategoryDialog({ type, successCallback }: Props) {
   const [open, setOpen] = useState(false);
+
   const form = useForm<CreateCategorySchemaType>({
     resolver: zodResolver(CreateCategorySchema),
     defaultValues: {
@@ -33,6 +37,7 @@ function CreateCategoryDialog({ type }: Props) {
     }
   })
   const queryClient = useQueryClient();
+  const theme = useTheme()
 
   const { mutate, isPending } = useMutation({
     mutationFn: CreateCategory,
@@ -46,6 +51,8 @@ function CreateCategoryDialog({ type }: Props) {
       toast.success(`category ${data.name} created successfully 🎉`, {
         id: "create-category",
       });
+
+      successCallback(data);
 
       await queryClient.invalidateQueries({
         queryKey: ["categories"]
@@ -64,6 +71,8 @@ function CreateCategoryDialog({ type }: Props) {
     mutate(values);
 
   }, [mutate]);
+
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -95,14 +104,21 @@ function CreateCategoryDialog({ type }: Props) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Name
+                    Category
                   </FormLabel>
                   <FormControl>
-                    <Input defaultValue={""} {...field} />
+                    {/* Inputting text seems to set the component to controlled
+                        Later in the video he changes from type to placeholde 
+                        Error persisted
+                        A component is changing an uncontrolled input to be controlled. 
+                        This is likely caused by the value changing from undefined to a defined value, which should not happen. 
+                        Decide between using a controlled or uncontrolled input element for the lifetime of the component.
+                        */}
+                    <Input placeholder="Category" {...field} />
 
                   </FormControl>
                   <FormDescription>
-                    Transaction description (optional)
+                    This is how your categorie will appear in the app
                   </FormDescription>
                 </FormItem>
               )}>
@@ -134,9 +150,12 @@ function CreateCategoryDialog({ type }: Props) {
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-full">
-                        <Picker data={data} onEmojiSelect={(emoji: { native: string }) => {
-                          field.onChange(emoji.native);
-                        }} />
+                        <Picker
+                          data={data}
+                          theme={theme.resolvedTheme}
+                          onEmojiSelect={(emoji: { native: string }) => {
+                            field.onChange(emoji.native);
+                          }} />
                       </PopoverContent>
                     </Popover>
                   </FormControl>

@@ -39,8 +39,8 @@ model Transaction {
   userId      String
   type        String   @default("income")
 
-  Category     String
-  CategoryIcon String
+  category     String
+  categoryIcon String
 }
 
 model MothHistory {
