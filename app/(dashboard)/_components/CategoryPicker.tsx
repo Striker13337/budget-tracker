@@ -7,12 +7,16 @@ import { Category } from "@prisma/client";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { Command, CommandInput } from "@/components/ui/command";
+import CreateCategoryDialog from "./CreateCategoryDialog";
 
 interface Props {
   type: TransactionType;
 }
+// type Props = {
+//   type: TransactionType,
+// }
 
-function CategoryPicker({ type }): Props {
+function CategoryPicker({ type }: Props) {
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("");
 
@@ -25,17 +29,19 @@ function CategoryPicker({ type }): Props {
   const selectedCategory = categoriesQuery.data?.find((category: Category) => category.name === value)
 
   return (
-    <Popover>
-      <PopoverTrigger>
-        <Button>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button variant={"outline"} role="combobox" aria-expanded={open} className="w-[200px] justify-between" >
           {selectedCategory ? (<CartegoryRow category={selectedCategory} />) : ("select category")}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command onSubmit={e => [e.preventDefault]}>
-          <CommandInput />
-        </Command>
+          <CommandInput placeholder="Search category ..." />
+          <CreateCategoryDialog type={type}>
 
+          </CreateCategoryDialog>
+        </Command>
       </PopoverContent>
     </Popover>
   )

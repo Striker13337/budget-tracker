@@ -29,6 +29,18 @@ function CreateTransactionDialog({ trigger, type }: Props) {
       description: ""
     }
   });
+  // type CreateTransactionForm = z.infer<typeof CreateTransactionSchema>;
+  // const form = useForm<CreateTransactionForm>({
+  //   resolver: zodResolver(CreateTransactionSchema),
+  //   defaultValues: {
+  //     type,
+  //     date: new Date(),
+  //     amount: 0,
+  //     category: "",
+  //     description: ""
+  //   }
+  // });
+
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
@@ -74,7 +86,7 @@ function CreateTransactionDialog({ trigger, type }: Props) {
                     Amount
                   </FormLabel>
                   <FormControl>
-                    <Input defaultValue={""} type="number" {...field} />
+                    <Input defaultValue={0} type="number" />
 
                   </FormControl>
                   <FormDescription>
@@ -83,20 +95,22 @@ function CreateTransactionDialog({ trigger, type }: Props) {
                 </FormItem>
               )}>
             </FormField>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-row items-center justify-between gap-4">
               <FormField
                 control={form.control}
                 name="category"
                 render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Category
-                    </FormLabel>
-                    <FormControl>
-                      <Input defaultValue={""} {...field} />
+                  <FormItem >
+                    <div className="flex flex-row gap-4">
+                      <FormLabel>
+                        Category
+                      </FormLabel>
+                      <FormControl>
 
-                    </FormControl>
-                    <CategoryPicker type={type} />
+                        <CategoryPicker type={type} />
+
+                      </FormControl>
+                    </div>
                     <FormDescription>
                       Select a category for this transaction
                     </FormDescription>
