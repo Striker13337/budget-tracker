@@ -72,7 +72,7 @@ function CreateTransactionDialog({ trigger, type }: Props) {
         category: undefined,
       });
       queryClient.invalidateQueries({
-        queryKey: ["overwiev"],
+        queryKey: ["overview"],
       });
       setOpen((prev) => !prev);
     }

@@ -27,7 +27,7 @@ async function page() {
 
 
   return (
-    <div className="h-full bg-background">
+    <div className="h-full bg-background ">
       <div className="border-b bg-card">
         <div className="container flex flex-wrap items-center justify-between gap-6 py-8">
           <p className="text.3x1 font-bold">
@@ -46,7 +46,7 @@ async function page() {
         </div>
 
       </div>
-      <Overview userSettings ={userSettings}/>
+      <Overview userSettings={userSettings} />
     </div >
   )
 }

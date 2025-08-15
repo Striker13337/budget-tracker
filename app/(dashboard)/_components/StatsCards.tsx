@@ -20,7 +20,6 @@ function StatsCards({ from, to, userSettings }: Props) {
     queryKey: ["overview", "stats, from, to"],
     queryFn: () => fetch(`/api/stats/balance?from=${DateToUTCDate(from)}&to=${DateToUTCDate(to)}`).then(res => res.json())
   });
-
   const formatter = useMemo(() => {
     return GetFormatterForCurrency(userSettings.currency)
   }, [userSettings.currency]);
@@ -33,7 +32,7 @@ function StatsCards({ from, to, userSettings }: Props) {
 
 
   return (
-    <div className="relative flex w-full flex-wrap gap-2 md:flex-nowrap">
+    <div className="relative flex w-full flex-wrap  gap-2 md:flex-nowrap">
       <SkeletonWrapper isLoading={statsQuery.isFetching}>
         <StatCard
           formatter={formatter}

@@ -7,6 +7,7 @@ import { differenceInDays, startOfMonth } from "date-fns";
 import React, { useState } from 'react'
 import { toast } from "sonner";
 import StatsCards from "./StatsCards";
+import CategoriesStats from "./CategoriesStats";
 
 function Overview({ userSettings }: { userSettings: UserSettings }) {
   const [dateRange, setDateRange] = useState<{ from: Date; to: Date }>({
@@ -24,7 +25,7 @@ function Overview({ userSettings }: { userSettings: UserSettings }) {
           showCompare={false}
           onUpdate={(values) => {
             const { from, to } = values.range;
-
+            // we update the data range only if both dates are set
             if (!from || !to) return;
             if (differenceInDays(to, from) > MAX_DATE_RANGE_DAYS) {
               toast.error(`The selected date range is too bigint. Max allowe range is ${MAX_DATE_RANGE_DAYS} days`)
@@ -36,8 +37,14 @@ function Overview({ userSettings }: { userSettings: UserSettings }) {
         />
       </div>
     </div>
-      <div className="container flex w-full flex-col gap-2">
+      <div className="container flex  flex-col w-full gap-4">
         <StatsCards
+          userSettings={userSettings}
+          from={dateRange.from}
+          to={dateRange.to} />
+
+
+        <CategoriesStats
           userSettings={userSettings}
           from={dateRange.from}
           to={dateRange.to} />
