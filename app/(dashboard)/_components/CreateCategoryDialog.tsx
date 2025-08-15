@@ -9,7 +9,6 @@ import { TransactionType } from "@/lib/types"
 import { cn } from "@/lib/utils";
 import { CreateCategorySchema, CreateCategorySchemaType } from "@/schema/categories";
 import { zodResolver } from "@hookform/resolvers/zod";
-//import { PopoverContent } from "@radix-ui/react-popover";
 import { CircleOff, Loader2, PlusSquare } from "lucide-react";
 import React, { useCallback, useState } from 'react'
 import { useForm } from "react-hook-form";

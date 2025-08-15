@@ -14,14 +14,13 @@ interface Props {
   userSettings: UserSettings;
   from: Date;
   to: Date;
-
 }
 
 function CategoriesStats({ userSettings, from, to }: Props) {
   const statsQuery = useQuery<getCategoriesStatsResponseType>({
     queryKey: ["overview", "stats", "categories", from, to],
 
-    queryFn: () => fetch(`/api/stats/categories?from=${DateToUTCDate(from)}&to=${DateToUTCDate(to)}`).then((res) => res.json()),
+    queryFn: () => fetch(`/api/stats/balance/categories?from=${DateToUTCDate(from)}&to=${DateToUTCDate(to)}`).then((res) => res.json()),
 
   });
   console.log('from:', from, 'to:', to);

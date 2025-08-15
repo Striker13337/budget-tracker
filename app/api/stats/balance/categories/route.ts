@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const to = searchParams.get("to");
 
   const queryParams = OverviewQuerySchema.safeParse({ from, to });
-  
+
   if (!queryParams.success) {
     throw new Error(queryParams.error.message);
   }

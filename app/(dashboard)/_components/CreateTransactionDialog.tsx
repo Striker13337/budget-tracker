@@ -16,7 +16,7 @@ import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { CalendarIcon, Loader2 } from "lucide-react";
-import { PopoverContent } from "@radix-ui/react-popover";
+import { PopoverContent } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar"
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CreateTransaction } from "../_actions/transactions";
