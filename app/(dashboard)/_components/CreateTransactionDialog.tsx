@@ -132,7 +132,7 @@ function CreateTransactionDialog({ trigger, type }: Props) {
                     Amount
                   </FormLabel>
                   <FormControl>
-                    <Input  type="number" {...field} />
+                    <Input type="number" {...field} />
 
                   </FormControl>
                   <FormDescription>

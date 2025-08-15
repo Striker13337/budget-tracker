@@ -64,7 +64,7 @@ export function CurrencyComboBox() {
       );
     },
     onError: (error) => {
-      toast.error("Error updating currency:" ,{id: "update-currency"});
+      toast.error("Error updating currency:", { id: "update-currency" });
     },
   })
 
@@ -83,7 +83,7 @@ export function CurrencyComboBox() {
 
   if (isDesktop) {
     return (
-      <SkeletonWrapper isloading={userSettings.isFetching}>
+      <SkeletonWrapper isLoading={userSettings.isFetching}>
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button
@@ -103,7 +103,7 @@ export function CurrencyComboBox() {
   }
 
   return (
-    <SkeletonWrapper isloading={userSettings.isFetching}>
+    <SkeletonWrapper isLoading={userSettings.isFetching}>
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
           <Button
