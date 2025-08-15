@@ -33,7 +33,7 @@ function CategoryPicker({ type, onChange }: Props) {
   const categoriesQuery = useQuery({
     queryKey: ["categories", type],
     queryFn: () =>
-      fetch(`/api/categories?type=${type}`).then((res) => res.json())
+      fetch(`/api/stats/categories?type=${type}`).then((res) => res.json())
   });
 
   const selectedCategory = categoriesQuery.data?.find((category: Category) => category.name === value)
