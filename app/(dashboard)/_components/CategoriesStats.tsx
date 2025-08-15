@@ -2,6 +2,7 @@
 
 import { getCategoriesStatsResponseType } from "@/app/api/stats/balance/categories/route";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import SkeletonWrapper from "@/components/ui/SkeletonWrapper";
 import { DateToUTCDate, GetFormatterForCurrency } from "@/lib/helpers";
@@ -87,7 +88,12 @@ function CategoriesCard({ data, type, formatter }: {
                         ({percentage.toFixed(0)}%)
                       </span>
                     </span>
+                    <span className="test-sm text-gray-400">
+                      {formatter.format(amount)}
+                    </span>
                   </div>
+                  <Progress value={percentage}
+                  indicator={type === "income"? "bg-emerald-500":"bg-rose-500" }></Progress>
                 </div>)
               })}
             </div>
