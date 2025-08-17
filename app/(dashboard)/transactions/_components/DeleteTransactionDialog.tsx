@@ -40,7 +40,7 @@ function DeleteTransactionDialog({ open, setOpen, transactionId }: Props) {
     <AlertDialogContent>
       <AlertDialogHeader>
         <AlertDialogTitle>Are you absolutly sure?</AlertDialogTitle>
-        <AlertDialogDescription>This action cannot be undone. this will permanently delte your category</AlertDialogDescription>
+        <AlertDialogDescription>This action cannot be undone. this will permanently delte your transaction</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel>Cancel</AlertDialogCancel>
