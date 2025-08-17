@@ -1,7 +1,7 @@
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { prisma } from "@/lib/prisma"
-import { z } from "zod"
+import { prisma } from "@/lib/prisma";
+import { z } from "zod";
 import { Period, Timeframe } from "@/lib/types";
 import { getDaysInMonth } from "date-fns";
 
